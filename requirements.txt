@@ -1,4 +1,21 @@
-python-dotenv==1.0.0
-pinecone-client==3.0.0
+# Flask Web Application
+Flask==3.0.3
+Flask-CORS==4.0.1
+gunicorn==21.2.0
+Werkzeug==3.0.3
+
+# Environment Configuration
+python-dotenv==1.0.1
+
+# AI/ML APIs
 openai==1.12.0
-pdfplumber==0.10.3
+anthropic==0.39.0
+httpx==0.26.0
+
+# Vector Database
+pinecone-client==3.2.2
+
+# PDF Parsing (for data preparation scripts)
+pdfplumber==0.11.0
+PyPDF2==3.0.1
+pdfminer.six==20231228
