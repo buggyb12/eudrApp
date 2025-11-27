@@ -7,7 +7,7 @@ import os
 import json
 from datetime import datetime
 from typing import List, Dict, Any
-from flask import Flask, render_template, request, jsonify, session
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from flask_cors import CORS
 from dotenv import load_dotenv
 from pinecone import Pinecone
@@ -26,6 +26,10 @@ EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-20250514")
 TOP_K_RESULTS = int(os.getenv("TOP_K_RESULTS", "5"))
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
+
+# Authentication (hardcoded for simplicity)
+VALID_USERNAME = "leona_deloitte"
+VALID_PASSWORD = "deloitte_2025_complicatedpassword!"
 
 # Validate environment
 required_vars = {
@@ -48,6 +52,34 @@ openai_client = OpenAI(api_key=OPENAI_API_KEY)
 pc = Pinecone(api_key=PINECONE_API_KEY)
 pinecone_index = pc.Index(PINECONE_INDEX_NAME)
 claude_client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+
+# Authentication helper
+def login_required():
+    """Check if user is logged in."""
+    return session.get('logged_in', False)
+
+
+@app.before_request
+def check_authentication():
+    """Check authentication before each request."""
+    # Public routes that don't require login
+    public_routes = ['login', 'static']
+    
+    # Allow access to public routes
+    if request.endpoint in public_routes:
+        return None
+    
+    # Check if user is logged in
+    if not login_required():
+        if request.endpoint and request.endpoint.startswith('api'):
+            # API routes return JSON error
+            return jsonify({"error": "Authentication required"}), 401
+        else:
+            # Web routes redirect to login
+            return redirect(url_for('login'))
+    
+    return None
 
 
 def get_embedding(text: str) -> List[float]:
@@ -162,6 +194,34 @@ CRITICAL: Do not make up information. Only use what's explicitly stated in the c
 
 
 # Routes
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    """Login page."""
+    if request.method == 'POST':
+        username = request.form.get('username', '')
+        password = request.form.get('password', '')
+        
+        if username == VALID_USERNAME and password == VALID_PASSWORD:
+            session['logged_in'] = True
+            session['username'] = username
+            return redirect(url_for('index'))
+        else:
+            return render_template('login.html', error="Invalid username or password")
+    
+    # If already logged in, redirect to index
+    if login_required():
+        return redirect(url_for('index'))
+    
+    return render_template('login.html')
+
+
+@app.route('/logout')
+def logout():
+    """Logout user."""
+    session.clear()
+    return redirect(url_for('login'))
+
 
 @app.route('/')
 def index():

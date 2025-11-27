@@ -27,12 +27,35 @@ body {
     background: linear-gradient(135deg, #2c5f2d 0%, #97cc04 100%);
     color: white;
     padding: 30px;
-    text-align: center;
 }
 
-.header h1 {
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-title h1 {
     font-size: 2em;
     margin-bottom: 10px;
+}
+
+.logout-button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.logout-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: white;
 }
 
 .subtitle {
@@ -283,8 +306,19 @@ body {
         border-radius: 0;
     }
     
-    .header h1 {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .header-title h1 {
         font-size: 1.5em;
+    }
+    
+    .logout-button {
+        width: 100%;
+        text-align: center;
     }
     
     .input-container {
