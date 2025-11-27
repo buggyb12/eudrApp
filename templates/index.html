@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUDR Chat Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌳 EUDR Regulation Assistant</h1>
+            <p class="subtitle">EU Deforestation Regulation Expert</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-message">
+                    <h2>Welcome! 👋</h2>
+                    <p>Ask me anything about EUDR regulations:</p>
+                    <ul>
+                        <li>What commodities are covered?</li>
+                        <li>What are the due diligence requirements?</li>
+                        <li>What countries are classified as low risk?</li>
+                        <li>What are the geolocation requirements?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <textarea 
+                    id="questionInput" 
+                    placeholder="Type your question here..." 
+                    rows="2"
+                ></textarea>
+                <button id="sendButton" onclick="sendMessage()">
+                    <span id="sendButtonText">Send</span>
+                    <span id="sendButtonLoader" class="loader" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="clearHistory()" class="btn-secondary">Clear History</button>
+            <button onclick="toggleSources()" class="btn-secondary">Toggle Sources</button>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by Claude Sonnet 4 • Pinecone Vector DB • OpenAI Embeddings</p>
+            <p class="disclaimer">⚠️ This is an AI assistant. Always verify critical information with official EU sources.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
